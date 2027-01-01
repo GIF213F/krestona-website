@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10101b">
+    <title>Krestona — Discord Music Bot</title>
+    <meta name="description" content="Meet Krestona, a Discord music bot designed to bring music to your community.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #10101b;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #292940;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #a78bfa;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #c4c4d4;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #a78bfa;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero {
+            max-width: 750px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #24213c;
+            color: #b9a5ff;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(45px, 9vw, 85px);
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            color: #a78bfa;
+        }
+
+        .subtitle {
+            color: #b5b5c8;
+            font-size: 19px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .feature {
+            background: #1c1c2c;
+            border: 1px solid #303049;
+            padding: 12px 18px;
+            border-radius: 10px;
+            color: #d5d5e5;
+            font-size: 13px;
+        }
+
+        .note {
+            color: #85859d;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        footer {
+            border-top: 1px solid #292940;
+            padding: 25px;
+            text-align: center;
+            color: #77778e;
+            font-size: 13px;
+        }
+
+        footer a {
+            color: #a78bfa;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        @media (max-width: 500px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">KRESTONA</div>
+
+        <nav>
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+
+            <div class="tag">DISCORD MUSIC BOT</div>
+
+            <h1>KRES<span>TONA</span></h1>
+
+            <p class="subtitle">
+                Your Music. Your Discord. Your Vibe.<br>
+                Bring your favorite music into your Discord community.
+            </p>
+
+            <div class="features">
+                <div class="feature">Music Search</div>
+                <div class="feature">Smart Queue</div>
+                <div class="feature">Playlists</div>
+                <div class="feature">Multi-platform Support</div>
+            </div>
+
+            <p class="note">
+                Krestona is currently under development.<br>
+                More features are coming soon.
+            </p>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2027 Krestona. All rights reserved.</p>
+        <br>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+    </footer>
+
+</body>
+</html>
