@@ -231,151 +231,157 @@
             box-shadow: 0 8px 30px rgba(124,58,237,.10);
         }
 
-        /* DISCORD BUTTON */
 
-        .invite-wrap {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 35px;
-        }
+/* DISCORD BUTTON */
 
-        .invite-button {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 13px;
-            min-width: 270px;
-            padding: 19px 34px;
-            overflow: hidden;
-            isolation: isolate;
-            border: 1px solid rgba(153,170,255,.75);
-            border-radius: 14px;
-            background: linear-gradient(145deg, #5865f2, #414bc4);
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            box-shadow:
-                0 7px 0 #30388f,
-                0 13px 30px rgba(88,101,242,.28),
-                inset 0 1px 0 rgba(255,255,255,.3);
-            transform: translateY(0);
-            transition: transform .25s ease, box-shadow .25s ease;
-        }
+.invite-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 35px;
+}
 
-        .invite-button::before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            top: -50%;
-            left: -100%;
-            width: 55%;
-            height: 200%;
-            transform: rotate(25deg);
-            background: linear-gradient(
-                90deg,
-                transparent,
-                rgba(255,255,255,.15),
-                rgba(255,255,255,.85),
-                rgba(255,255,255,.15),
-                transparent
-            );
-            transition: left .75s ease;
-        }
+.invite-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
 
-        .invite-button:hover {
-            transform: translateY(-4px);
-            box-shadow:
-                0 11px 0 #30388f,
-                0 20px 45px rgba(88,101,242,.48),
-                0 0 30px rgba(114,132,255,.25),
-                inset 0 1px 0 rgba(255,255,255,.4);
-        }
+    width: 340px;
+    min-height: 58px;
+    padding: 15px 32px;
 
-        .invite-button:hover::before {
-            left: 150%;
-        }
+    overflow: hidden;
+    isolation: isolate;
 
-        .invite-button:active {
-            transform: translateY(3px);
-            box-shadow:
-                0 3px 0 #30388f,
-                0 7px 18px rgba(88,101,242,.25);
-        }
+    border: 1px solid rgba(174, 185, 255, .75);
+    border-radius: 13px;
 
-        .discord-icon {
-            width: 24px;
-            height: 24px;
-            fill: currentColor;
-            flex-shrink: 0;
-            filter: drop-shadow(0 2px 3px rgba(0,0,0,.2));
-        }
+    background: linear-gradient(
+        145deg,
+        #6878f5 0%,
+        #5865f2 45%,
+        #414bc4 100%
+    );
 
-        .status {
-            color: #85859f;
-            font-size: 12px;
-            line-height: 1.9;
-        }
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
 
-        /* ABOUT PREVIEW */
+    box-shadow:
+        0 7px 0 #30388f,
+        0 12px 28px rgba(88, 101, 242, .25),
+        inset 0 2px 3px rgba(255,255,255,.28),
+        inset 0 -3px 5px rgba(20,25,90,.22);
 
-        .about {
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 65px 25px 120px;
-            text-align: center;
-        }
+    transform: translateY(0);
 
-        .section-label {
-            color: #a78bfa;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 3px;
-            margin-bottom: 18px;
-        }
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        filter .35s ease;
+}
 
-        .about h2 {
-            font-size: clamp(27px, 5vw, 39px);
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 22px;
-        }
+/* Мягкий цветной блик */
 
-        .about p {
-            color: #a5a5bd;
-            font-size: 14px;
-            line-height: 2;
-        }
+.invite-button::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
 
-        /* FOOTER */
+    top: -80%;
+    left: -100%;
 
-        footer {
-            padding: 35px 20px;
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,.07);
-            background: rgba(8,8,18,.45);
-        }
+    width: 65%;
+    height: 260%;
 
-        footer p {
-            color: #77778f;
-            font-size: 11px;
-            margin-bottom: 17px;
-        }
+    transform: rotate(25deg);
 
-        footer a {
-            color: #a9a0d4;
-            text-decoration: none;
-            margin: 0 12px;
-            font-size: 11px;
-            font-weight: 600;
-            transition: color .3s;
-        }
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(167, 139, 250, .08) 20%,
+        rgba(180, 195, 255, .38) 45%,
+        rgba(220, 210, 255, .55) 50%,
+        rgba(114, 230, 244, .25) 65%,
+        transparent 100%
+    );
 
-        footer a:hover {
-            color: #ffffff;
-        }
+    filter: blur(7px);
+    opacity: 0;
+    transition:
+        left 1.5s cubic-bezier(.22, 1, .36, 1),
+        opacity .6s ease;
+}
+
+/* Внутренний объём */
+
+.invite-button::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.12);
+
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,.07),
+        transparent 45%,
+        rgba(20,25,90,.08)
+    );
+
+    pointer-events: none;
+}
+
+.invite-button:hover {
+    transform: translateY(-4px);
+
+    filter: brightness(1.09);
+
+    box-shadow:
+        0 11px 0 #30388f,
+        0 19px 42px rgba(88, 101, 242, .38),
+        0 0 25px rgba(125, 145, 255, .17),
+        inset 0 2px 4px rgba(255,255,255,.35),
+        inset 0 -3px 5px rgba(20,25,90,.18);
+}
+
+.invite-button:hover::before {
+    left: 150%;
+    opacity: 1;
+}
+
+.invite-button:active {
+    transform: translateY(4px);
+
+    box-shadow:
+        0 2px 0 #30388f,
+        0 5px 14px rgba(88, 101, 242, .25),
+        inset 0 2px 5px rgba(0,0,0,.15);
+}
+
+.discord-icon {
+    width: 25px;
+    height: 25px;
+    fill: currentColor;
+    flex-shrink: 0;
+
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.2));
+}
+
+@media (max-width: 600px) {
+    .invite-button {
+        width: min(340px, 90vw);
+        min-height: 56px;
+        padding: 14px 22px;
+        font-size: 12px;
+    }
+}
+
 
         /* MOBILE */
 
