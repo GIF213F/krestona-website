@@ -364,23 +364,51 @@
         inset 0 2px 5px rgba(0,0,0,.15);
 }
 
+
 .discord-icon {
-    width: 25px;
-    height: 25px;
-    fill: currentColor;
+    width: 29px;
+    height: 29px;
+    padding: 5px;
+
+    fill: #ffffff;
     flex-shrink: 0;
 
-    filter: drop-shadow(0 2px 3px rgba(0,0,0,.2));
+    border-radius: 9px;
+
+    background: linear-gradient(
+        145deg,
+        #3945b0,
+        #4d59d5
+    );
+
+    box-shadow:
+        inset 0 3px 5px rgba(15, 20, 75, .55),
+        inset 0 -1px 2px rgba(255,255,255,.13),
+        0 2px 3px rgba(20,25,90,.45);
+
+    filter: drop-shadow(0 1px 1px rgba(255,255,255,.12));
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        background .35s ease;
 }
 
-@media (max-width: 600px) {
-    .invite-button {
-        width: min(340px, 90vw);
-        min-height: 56px;
-        padding: 14px 22px;
-        font-size: 12px;
-    }
+.invite-button:hover .discord-icon {
+    transform: translateY(-1px);
+
+    background: linear-gradient(
+        145deg,
+        #4658d9,
+        #6578ff
+    );
+
+    box-shadow:
+        inset 0 2px 4px rgba(15,20,75,.35),
+        inset 0 -1px 2px rgba(255,255,255,.25),
+        0 0 12px rgba(160,175,255,.45);
 }
+
 
 
         /* MOBILE */
