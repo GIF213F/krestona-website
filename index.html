@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#080914">
 
     <title>Krestona — Музыкальный Discord-бот</title>
-    <meta name="description" content="Krestona — музыкальный бот для Discord. Слушай любимую музыку вместе с друзьями.">
+    <meta name="description" content="Krestona — музыка, настроение и атмосфера в твоём Discord.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,9 +16,10 @@
     <style>
         :root {
             --bg: #080914;
-            --text: #f4f5ff;
-            --muted: #9a9bb5;
-            --purple: #8b5cf6;
+            --surface: rgba(255,255,255,.045);
+            --text: #f5f5ff;
+            --muted: #999bb8;
+            --purple: #9272ff;
             --blue: #5865f2;
         }
 
@@ -45,7 +46,11 @@
             text-decoration: none;
         }
 
-        /* ФОН */
+        button, a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ФОНОВОЕ ОФОРМЛЕНИЕ */
 
         .background {
             position: fixed;
@@ -54,9 +59,9 @@
             overflow: hidden;
             pointer-events: none;
             background:
-                radial-gradient(ellipse at 15% 15%, rgba(88, 101, 242, .17), transparent 40%),
-                radial-gradient(ellipse at 85% 30%, rgba(139, 92, 246, .15), transparent 42%),
-                radial-gradient(ellipse at 50% 100%, rgba(40, 100, 190, .12), transparent 45%),
+                radial-gradient(ellipse at 15% 15%, rgba(88,101,242,.17), transparent 42%),
+                radial-gradient(ellipse at 85% 30%, rgba(139,92,246,.15), transparent 44%),
+                radial-gradient(ellipse at 50% 100%, rgba(40,100,190,.12), transparent 48%),
                 #080914;
         }
 
@@ -64,44 +69,47 @@
             content: "";
             position: absolute;
             inset: 0;
-            opacity: .13;
+            opacity: .12;
             background-image:
                 linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-            background-size: 55px 55px;
+            background-size: 58px 58px;
             mask-image: linear-gradient(to bottom, black, transparent 85%);
         }
 
         .glow {
             position: absolute;
-            width: 420px;
-            height: 420px;
+            width: 430px;
+            height: 430px;
             border-radius: 50%;
-            filter: blur(110px);
-            opacity: .22;
-            animation: float 12s ease-in-out infinite alternate;
+            filter: blur(115px);
+            opacity: .2;
+            animation: float 16s ease-in-out infinite alternate;
         }
 
         .glow.one {
-            top: 10%;
-            left: -180px;
+            top: 5%;
+            left: -190px;
             background: #5865f2;
         }
 
         .glow.two {
             top: 35%;
             right: -200px;
-            background: #9b5cff;
-            animation-delay: -5s;
+            background: #985cff;
+            animation-delay: -7s;
+        }
+
+        .glow.three {
+            bottom: -260px;
+            left: 35%;
+            background: #287fd5;
+            animation-delay: -11s;
         }
 
         @keyframes float {
-            from {
-                transform: translate(0, 0) scale(1);
-            }
-            to {
-                transform: translate(70px, 45px) scale(1.2);
-            }
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(65px, 45px) scale(1.15); }
         }
 
         /* ШАПКА */
@@ -109,7 +117,7 @@
         header {
             width: min(1160px, calc(100% - 48px));
             margin: 0 auto;
-            padding: 28px 0;
+            padding: 27px 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -118,7 +126,7 @@
         .logo {
             font-size: 21px;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.8px;
             background: linear-gradient(100deg, #fff, #a9aaff);
             -webkit-background-clip: text;
             background-clip: text;
@@ -132,7 +140,7 @@
         }
 
         nav a {
-            color: #b7b8d0;
+            color: #aeb0ca;
             font-size: 13px;
             font-weight: 600;
             transition: color .25s ease;
@@ -148,7 +156,7 @@
             width: min(1000px, calc(100% - 40px));
             min-height: 690px;
             margin: 0 auto;
-            padding: 110px 0 90px;
+            padding: 105px 0 90px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -158,24 +166,25 @@
         .status {
             display: inline-flex;
             align-items: center;
-            gap: 9px;
-            padding: 9px 16px;
-            border: 1px solid rgba(125, 130, 255, .22);
+            gap: 10px;
+            padding: 10px 17px;
+            border: 1px solid rgba(140,130,255,.23);
             border-radius: 50px;
-            background: rgba(88, 101, 242, .09);
-            color: #c6c8ff;
-            font-size: 12px;
+            background: rgba(88,101,242,.09);
+            color: #c9caff;
+            font-size: 11px;
             font-weight: 700;
-            letter-spacing: .5px;
-            margin-bottom: 30px;
+            letter-spacing: .8px;
+            margin-bottom: 32px;
+            box-shadow: 0 0 30px rgba(88,101,242,.07);
         }
 
         .status-dot {
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: #8d7aff;
-            box-shadow: 0 0 12px #8d7aff;
+            background: #9c87ff;
+            box-shadow: 0 0 12px #9c87ff;
         }
 
         h1 {
@@ -185,24 +194,26 @@
             letter-spacing: -5px;
             background: linear-gradient(
                 110deg,
-                #ffffff 10%,
-                #c6c8ff 42%,
-                #8d78ff 70%,
-                #58cfff 100%
+                #ffffff 8%,
+                #d0ceff 40%,
+                #967bff 72%,
+                #63d1ff 100%
             );
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            filter: drop-shadow(0 10px 40px rgba(111, 100, 255, .18));
+            filter: drop-shadow(0 10px 38px rgba(111,100,255,.2));
         }
 
         .subtitle {
-            max-width: 620px;
+            max-width: 610px;
             margin-top: 27px;
             color: var(--muted);
-            font-size: 17px;
-            line-height: 1.8;
+            font-size: 16px;
+            line-height: 1.9;
         }
+
+        /* ПРЕИМУЩЕСТВА */
 
         .features {
             display: flex;
@@ -220,6 +231,15 @@
             color: #c7c8df;
             font-size: 12px;
             font-weight: 600;
+            transition: border-color .25s ease, background .25s ease;
         }
 
-        /* КНОПКА DISCORD
+        .feature:hover {
+            border-color: rgba(150,130,255,.4);
+            background: rgba(130,110,255,.09);
+        }
+
+        /* КНОПКА DISCORD */
+
+        .invite-wrap {
+            margin-top:
