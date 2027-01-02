@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080914">
 
-    <title>Krestona — Discord Music Bot</title>
-    <meta name="description" content="Krestona — музыкальный Discord-бот. Слушай любимую музыку вместе с друзьями.">
+    <title>Krestona — Музыкальный Discord-бот</title>
+    <meta name="description" content="Krestona — музыкальный бот для Discord. Слушай любимую музыку вместе с друзьями.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,6 @@
             --muted: #9a9bb5;
             --purple: #8b5cf6;
             --blue: #5865f2;
-            --cyan: #54d6ff;
         }
 
         * {
@@ -45,6 +44,8 @@
             color: inherit;
             text-decoration: none;
         }
+
+        /* ФОН */
 
         .background {
             position: fixed;
@@ -95,11 +96,15 @@
         }
 
         @keyframes float {
-            from { transform: translate(0, 0) scale(1); }
-            to { transform: translate(70px, 45px) scale(1.2); }
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+            to {
+                transform: translate(70px, 45px) scale(1.2);
+            }
         }
 
-        /* HEADER */
+        /* ШАПКА */
 
         header {
             width: min(1160px, calc(100% - 48px));
@@ -137,7 +142,7 @@
             color: white;
         }
 
-        /* HERO */
+        /* ГЛАВНЫЙ ЭКРАН */
 
         .hero {
             width: min(1000px, calc(100% - 40px));
@@ -167,4 +172,54 @@
 
         .status-dot {
             width: 7px;
-            height
+            height: 7px;
+            border-radius: 50%;
+            background: #8d7aff;
+            box-shadow: 0 0 12px #8d7aff;
+        }
+
+        h1 {
+            font-size: clamp(58px, 11vw, 112px);
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: -5px;
+            background: linear-gradient(
+                110deg,
+                #ffffff 10%,
+                #c6c8ff 42%,
+                #8d78ff 70%,
+                #58cfff 100%
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 10px 40px rgba(111, 100, 255, .18));
+        }
+
+        .subtitle {
+            max-width: 620px;
+            margin-top: 27px;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 34px;
+        }
+
+        .feature {
+            padding: 10px 17px;
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 50px;
+            background: rgba(255,255,255,.035);
+            color: #c7c8df;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* КНОПКА DISCORD
