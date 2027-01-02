@@ -1,33 +1,32 @@
-
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080812">
+    <meta name="theme-color" content="#080914">
 
-    <title>Krestona — Your Music, Your Discord</title>
-
-    <meta name="description"
-          content="Meet Krestona, a modern Discord music bot. Your Music. Your Discord. Your Vibe.">
+    <title>Krestona — Discord Music Bot</title>
+    <meta name="description" content="Krestona — музыкальный Discord-бот. Слушай любимую музыку вместе с друзьями.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --bg: #080914;
+            --text: #f4f5ff;
+            --muted: #9a9bb5;
+            --purple: #8b5cf6;
+            --blue: #5865f2;
+            --cyan: #54d6ff;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-        }
-
-        :root {
-            --bg: #080812;
-            --purple: #a78bfa;
-            --blue: #7289da;
-            --text: #ffffff;
-            --muted: #a5a5bd;
         }
 
         html {
@@ -35,519 +34,137 @@
         }
 
         body {
-            font-family: 'Manrope', sans-serif;
-            color: var(--text);
             min-height: 100vh;
-            background: var(--bg);
             overflow-x: hidden;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Manrope', sans-serif;
         }
 
         a {
             color: inherit;
+            text-decoration: none;
         }
-
-        /* BACKGROUND */
 
         .background {
             position: fixed;
-            inset: -40%;
+            inset: 0;
             z-index: -2;
+            overflow: hidden;
             pointer-events: none;
             background:
-                radial-gradient(ellipse at 25% 35%, rgba(124, 58, 237, .27), transparent 35%),
-                radial-gradient(ellipse at 75% 30%, rgba(88, 101, 242, .23), transparent 35%),
-                radial-gradient(ellipse at 50% 80%, rgba(6, 182, 212, .13), transparent 35%);
-            filter: blur(65px);
-            animation: aurora 20s ease-in-out infinite alternate;
+                radial-gradient(ellipse at 15% 15%, rgba(88, 101, 242, .17), transparent 40%),
+                radial-gradient(ellipse at 85% 30%, rgba(139, 92, 246, .15), transparent 42%),
+                radial-gradient(ellipse at 50% 100%, rgba(40, 100, 190, .12), transparent 45%),
+                #080914;
         }
 
-        @keyframes aurora {
-            from {
-                transform: translate(-3%, -2%) rotate(0deg) scale(1);
-            }
-            to {
-                transform: translate(4%, 5%) rotate(8deg) scale(1.12);
-            }
-        }
-
-        .grid {
-            position: fixed;
+        .background::before {
+            content: "";
+            position: absolute;
             inset: 0;
-            z-index: -1;
-            pointer-events: none;
             opacity: .13;
             background-image:
                 linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-            background-size: 65px 65px;
+            background-size: 55px 55px;
             mask-image: linear-gradient(to bottom, black, transparent 85%);
+        }
+
+        .glow {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: .22;
+            animation: float 12s ease-in-out infinite alternate;
+        }
+
+        .glow.one {
+            top: 10%;
+            left: -180px;
+            background: #5865f2;
+        }
+
+        .glow.two {
+            top: 35%;
+            right: -200px;
+            background: #9b5cff;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(70px, 45px) scale(1.2); }
         }
 
         /* HEADER */
 
         header {
-            position: relative;
-            z-index: 5;
-            width: 100%;
-            padding: 24px 8%;
+            width: min(1160px, calc(100% - 48px));
+            margin: 0 auto;
+            padding: 28px 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,.07);
-            background: rgba(8,8,18,.48);
-            backdrop-filter: blur(20px);
         }
 
         .logo {
-            font-size: 23px;
+            font-size: 21px;
             font-weight: 800;
-            letter-spacing: 5px;
-            background: linear-gradient(100deg, #d6c5ff, #8b9cff, #75e5f5);
+            letter-spacing: 1.5px;
+            background: linear-gradient(100deg, #fff, #a9aaff);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            text-decoration: none;
         }
 
         nav {
             display: flex;
             align-items: center;
-            gap: 34px;
+            gap: 30px;
         }
 
         nav a {
-            color: #b7b7cc;
-            text-decoration: none;
+            color: #b7b8d0;
             font-size: 13px;
             font-weight: 600;
-            transition: color .3s ease;
+            transition: color .25s ease;
         }
 
         nav a:hover {
-            color: #ffffff;
+            color: white;
         }
 
         /* HERO */
 
         .hero {
-            min-height: 760px;
-            padding: 110px 20px 100px;
+            width: min(1000px, calc(100% - 40px));
+            min-height: 690px;
+            margin: 0 auto;
+            padding: 110px 0 90px;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
             text-align: center;
         }
 
-        .hero-content {
-            width: 100%;
-            max-width: 900px;
-            animation: appear 1s ease both;
-        }
-
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(28px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .tag {
+        .status {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 10px 19px;
-            margin-bottom: 35px;
-            border: 1px solid rgba(167,139,250,.25);
-            border-radius: 40px;
-            background: rgba(124,58,237,.10);
-            color: #cbb9ff;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 2.5px;
-        }
-
-        .tag::before {
-            content: "";
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #a78bfa;
-            box-shadow: 0 0 12px #a78bfa;
-        }
-
-        h1 {
-            font-size: clamp(48px, 10vw, 108px);
-            font-weight: 800;
-            letter-spacing: 7px;
-            line-height: 1.15;
-            margin-bottom: 25px;
-            text-shadow: 0 10px 50px rgba(124,58,237,.15);
-        }
-
-        h1 span {
-            background: linear-gradient(100deg, #b69aff, #829cff, #72e6f4);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .subtitle {
-            color: var(--muted);
-            font-size: clamp(15px, 2vw, 19px);
-            font-weight: 500;
-            line-height: 1.9;
-            margin-bottom: 42px;
-        }
-
-        /* FEATURES */
-
-        .features {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 48px;
-        }
-
-        .feature {
-            padding: 13px 20px;
-            border-radius: 12px;
-            background: rgba(255,255,255,.035);
-            border: 1px solid rgba(255,255,255,.09);
-            color: #d4d4e5;
+            gap: 9px;
+            padding: 9px 16px;
+            border: 1px solid rgba(125, 130, 255, .22);
+            border-radius: 50px;
+            background: rgba(88, 101, 242, .09);
+            color: #c6c8ff;
             font-size: 12px;
-            font-weight: 600;
-            transition: .3s ease;
+            font-weight: 700;
+            letter-spacing: .5px;
+            margin-bottom: 30px;
         }
 
-        .feature:hover {
-            transform: translateY(-4px);
-            border-color: rgba(167,139,250,.45);
-            background: rgba(124,58,237,.10);
-            box-shadow: 0 8px 30px rgba(124,58,237,.10);
-        }
-
-
-/* DISCORD BUTTON */
-
-.invite-wrap {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 35px;
-}
-
-.invite-button {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-
-    width: 340px;
-    min-height: 58px;
-    padding: 15px 32px;
-
-    overflow: hidden;
-    isolation: isolate;
-
-    border: 1px solid rgba(174, 185, 255, .75);
-    border-radius: 13px;
-
-    background: linear-gradient(
-        145deg,
-        #6878f5 0%,
-        #5865f2 45%,
-        #414bc4 100%
-    );
-
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 2px;
-
-    box-shadow:
-        0 7px 0 #30388f,
-        0 12px 28px rgba(88, 101, 242, .25),
-        inset 0 2px 3px rgba(255,255,255,.28),
-        inset 0 -3px 5px rgba(20,25,90,.22);
-
-    transform: translateY(0);
-
-    transition:
-        transform .35s ease,
-        box-shadow .35s ease,
-        filter .35s ease;
-}
-
-/* Мягкий цветной блик */
-
-.invite-button::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-
-    top: -80%;
-    left: -100%;
-
-    width: 65%;
-    height: 260%;
-
-    transform: rotate(25deg);
-
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(167, 139, 250, .08) 20%,
-        rgba(180, 195, 255, .38) 45%,
-        rgba(220, 210, 255, .55) 50%,
-        rgba(114, 230, 244, .25) 65%,
-        transparent 100%
-    );
-
-    filter: blur(7px);
-    opacity: 0;
-    transition:
-        left 1.5s cubic-bezier(.22, 1, .36, 1),
-        opacity .6s ease;
-}
-
-/* Внутренний объём */
-
-.invite-button::after {
-    content: "";
-    position: absolute;
-    inset: 1px;
-    z-index: -1;
-
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,.12);
-
-    background: linear-gradient(
-        180deg,
-        rgba(255,255,255,.07),
-        transparent 45%,
-        rgba(20,25,90,.08)
-    );
-
-    pointer-events: none;
-}
-
-.invite-button:hover {
-    transform: translateY(-4px);
-
-    filter: brightness(1.09);
-
-    box-shadow:
-        0 11px 0 #30388f,
-        0 19px 42px rgba(88, 101, 242, .38),
-        0 0 25px rgba(125, 145, 255, .17),
-        inset 0 2px 4px rgba(255,255,255,.35),
-        inset 0 -3px 5px rgba(20,25,90,.18);
-}
-
-.invite-button:hover::before {
-    left: 150%;
-    opacity: 1;
-}
-
-.invite-button:active {
-    transform: translateY(4px);
-
-    box-shadow:
-        0 2px 0 #30388f,
-        0 5px 14px rgba(88, 101, 242, .25),
-        inset 0 2px 5px rgba(0,0,0,.15);
-}
-
-
-.discord-icon {
-    width: 29px;
-    height: 29px;
-    padding: 5px;
-
-    fill: #ffffff;
-    flex-shrink: 0;
-
-    border-radius: 9px;
-
-    background: linear-gradient(
-        145deg,
-        #3945b0,
-        #4d59d5
-    );
-
-    box-shadow:
-        inset 0 3px 5px rgba(15, 20, 75, .55),
-        inset 0 -1px 2px rgba(255,255,255,.13),
-        0 2px 3px rgba(20,25,90,.45);
-
-    filter: drop-shadow(0 1px 1px rgba(255,255,255,.12));
-
-    transition:
-        transform .35s ease,
-        box-shadow .35s ease,
-        background .35s ease;
-}
-
-.invite-button:hover .discord-icon {
-    transform: translateY(-1px);
-
-    background: linear-gradient(
-        145deg,
-        #4658d9,
-        #6578ff
-    );
-
-    box-shadow:
-        inset 0 2px 4px rgba(15,20,75,.35),
-        inset 0 -1px 2px rgba(255,255,255,.25),
-        0 0 12px rgba(160,175,255,.45);
-}
-
-
-
-        /* MOBILE */
-
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 20px;
-                padding: 22px;
-            }
-
-            nav {
-                gap: 22px;
-            }
-
-            .hero {
-                min-height: 650px;
-                padding: 85px 18px 70px;
-            }
-
-            h1 {
-                letter-spacing: 3px;
-            }
-
-            .features {
-                gap: 9px;
-            }
-
-            .feature {
-                padding: 11px 14px;
-                font-size: 11px;
-            }
-
-            .invite-button {
-                min-width: 250px;
-                padding: 17px 24px;
-                font-size: 12px;
-            }
-
-            .about {
-                padding-bottom: 85px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation-duration: .01ms !important;
-                scroll-behavior: auto !important;
-                transition-duration: .01ms !important;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <div class="background"></div>
-    <div class="grid"></div>
-
-    <header>
-        <a href="index.html" class="logo">KRESTONA</a>
-
-        <nav>
-            <a href="about.html">About</a>
-            <a href="privacy.html">Privacy</a>
-            <a href="terms.html">Terms</a>
-        </nav>
-    </header>
-
-    <main>
-
-        <section class="hero">
-            <div class="hero-content">
-
-                <div class="tag">DISCORD MUSIC BOT</div>
-
-                <h1>KRES<span>TONA</span></h1>
-
-                <p class="subtitle">
-                    Your Music. Your Discord. Your Vibe.<br>
-                    Bring your favorite music into your community.
-                </p>
-
-                <div class="features">
-                    <div class="feature">Music Search</div>
-                    <div class="feature">Smart Queue</div>
-                    <div class="feature">Playlists</div>
-                    <div class="feature">Multi-platform Support</div>
-                </div>
-
-                <div class="invite-wrap">
-                    <a
-                        class="invite-button"
-                        href="https://discord.com/oauth2/authorize?client_id=1588590575945252936&permissions=36768768&integration_type=0&scope=bot+applications.commands"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <svg class="discord-icon" viewBox="0 0 127.14 96.36" aria-hidden="true">
-                            <path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.93 97.68 97.68 0 0 0-29.08 0A72.37 72.37 0 0 0 45.67 0a105.89 105.89 0 0 0-26.25 8.09C2.8 32.65-1.69 56.6.56 80.21a105.73 105.73 0 0 0 32.19 16.15 77.7 77.7 0 0 0 6.9-11.14 68.42 68.42 0 0 1-10.86-5.17c.91-.66 1.8-1.34 2.66-2.04 20.95 9.79 43.68 9.79 64.38 0 .87.7 1.76 1.38 2.66 2.04a68.68 68.68 0 0 1-10.88 5.18 77 77 0 0 0 6.9 11.13 105.25 105.25 0 0 0 32.2-16.15c2.64-27.38-4.52-51.11-19.01-72.14ZM42.45 65.69c-6.28 0-11.45-5.74-11.45-12.8s5.02-12.81 11.45-12.81 11.56 5.79 11.45 12.81c0 7.06-5.02 12.8-11.45 12.8Zm42.24 0c-6.28 0-11.45-5.74-11.45-12.8s5.02-12.81 11.45-12.81 11.56 5.79 11.45 12.81c0 7.06-5.02 12.8-11.45 12.8Z"/>
-                        </svg>
-                        ADD TO DISCORD
-                    </a>
-                </div>
-
-                <p class="status">
-                    Krestona is currently under development.<br>
-                    Something great is coming.
-                </p>
-
-            </div>
-        </section>
-
-        <section class="about">
-            <div class="section-label">THE KRESTONA EXPERIENCE</div>
-
-            <h2>Music Without Limits</h2>
-
-            <p>
-                Krestona is a Discord music bot designed
-                to make listening to music with friends
-                simple and enjoyable.
-
-                We are working on bringing together
-                music discovery, playlists and a smooth
-                listening experience in one place.
-            </p>
-        </section>
-
-    </main>
-
-    <footer>
-        <p>© 2027 Krestona. All rights reserved.</p>
-
-        <a href="about.html">About</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-    </footer>
-
-</body>
-</html>
+        .status-dot {
+            width: 7px;
+            height
