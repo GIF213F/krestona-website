@@ -4,540 +4,242 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080914">
-  <title>Krestona — Музыкальный Discord-бот</title>
-  <meta name="description" content="Krestona — музыка, настроение и атмосфера в твоём Discord.">
+  <meta name="theme-color" content="#e9a6b8">
+  <title>Krestona — больше, чем сообщество</title>
+  <meta name="description" content="Krestona — сообщество, музыка, события и люди. Присоединяйся к нашей истории вместе с Крестоночкой.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #080914;
-      --text: #f5f5ff;
-      --muted: #999bb8;
-      --purple: #9272ff;
-      --blue: #5865f2;
+      --paper: #efb4c3;
+      --paper-light: #f6cbd4;
+      --paper-deep: #e6a0b4;
+      --ink: #351323;
+      --ink-soft: #633044;
+      --muted: #744454;
+      --rose: #b92f61;
+      --rose-dark: #7d1d43;
+      --rose-light: #d95a83;
+      --line: rgba(91, 29, 55, .48);
+      --card: rgba(255, 224, 231, .38);
+      --shadow: rgba(83, 24, 49, .15);
+      --max: 1180px;
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
     body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      background: var(--bg);
-      color: var(--text);
+      min-height: 100vh; overflow-x: hidden; color: var(--ink);
+      background:
+        radial-gradient(ellipse at 82% 9%, rgba(255,235,239,.5), transparent 34%),
+        radial-gradient(ellipse at 8% 52%, rgba(255,218,228,.45), transparent 35%),
+        repeating-linear-gradient(3deg, rgba(116,44,69,.025) 0 1px, transparent 1px 5px),
+        var(--paper);
       font-family: 'Manrope', sans-serif;
     }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .23;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    }
     a { color: inherit; text-decoration: none; }
-    .background {
-      position: fixed; inset: 0; z-index: -2; overflow: hidden;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 15% 15%, rgba(88,101,242,.18), transparent 42%),
-        radial-gradient(ellipse at 85% 30%, rgba(139,92,246,.16), transparent 44%),
-        radial-gradient(ellipse at 50% 100%, rgba(40,100,190,.13), transparent 48%),
-        #080914;
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .shell { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(91,29,55,.24);
+      background: rgba(239,180,195,.91); backdrop-filter: blur(16px);
     }
-    .background::before {
-      content: ""; position: absolute; inset: 0; opacity: .12;
-      background-image:
-        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-      background-size: 58px 58px;
-      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    .topbar-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; font: 800 27px/1 'Outfit', sans-serif; letter-spacing: -1.5px; }
+    .brand-mark { color: var(--rose); font-size: 19px; transform: translateY(-5px); }
+    .brand span:last-child { border-bottom: 2px solid var(--rose); transform: skew(-9deg); }
+    .nav { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 2.2vw, 29px); flex-wrap: wrap; }
+    .nav a { font-size: 12px; font-weight: 800; color: var(--ink-soft); transition: color .2s ease; }
+    .nav a:hover, .nav a:focus-visible { color: var(--rose); }
+    .nav-join, .button-primary, .button-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border-radius: 999px; font-weight: 800; transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
     }
-    .glow {
-      position: absolute; width: 430px; height: 430px; border-radius: 50%;
-      filter: blur(115px); opacity: .2;
-      animation: float 16s ease-in-out infinite alternate;
+    .nav-join { padding: 11px 17px; color: #fff7f8; background: var(--rose); border: 2px solid var(--rose-dark); font-size: 12px; white-space: nowrap; box-shadow: 0 4px 0 var(--rose-dark); }
+    .nav-join:hover, .button-primary:hover, .button-secondary:hover { transform: translateY(-2px); }
+    .hero { position: relative; display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; min-height: 610px; padding: 54px 0 35px; }
+    .hero::before { content: ""; position: absolute; z-index: -1; width: 440px; height: 440px; left: -180px; top: 60px; border-radius: 50%; background: rgba(255,223,230,.38); filter: blur(30px); }
+    .hero-copy { position: relative; z-index: 2; padding: 20px 0 35px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--rose-dark); font-size: 11px; font-weight: 900; letter-spacing: 1.8px; text-transform: uppercase; }
+    .eyebrow::before { content: "✦"; color: var(--rose); font-size: 17px; }
+    h1 { margin-top: 18px; font: 900 clamp(58px, 8vw, 104px)/.92 'Outfit', sans-serif; letter-spacing: -5px; color: var(--ink); text-shadow: 2px 3px 0 rgba(185,47,97,.12); }
+    .crown { display: block; margin-left: 9px; color: var(--rose); font-size: 31px; letter-spacing: 0; line-height: 1.1; }
+    .hero-subtitle { margin-top: 22px; max-width: 520px; font-size: clamp(19px, 2.2vw, 25px); line-height: 1.4; font-weight: 800; }
+    .hero-text { max-width: 500px; margin-top: 13px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+    .button-primary { padding: 14px 22px; color: #fff7f8; background: linear-gradient(135deg, #c83d6d, #a92556); border: 2px solid var(--rose-dark); box-shadow: 0 5px 0 var(--rose-dark), 0 12px 22px rgba(125,29,67,.16); font-size: 13px; }
+    .button-secondary { padding: 13px 21px; border: 2px solid var(--rose-dark); color: var(--rose-dark); background: rgba(255,231,236,.36); font-size: 13px; }
+    .hero-art { min-width: 0; align-self: stretch; display: flex; align-items: center; justify-content: center; position: relative; }
+    .hero-art::before { content: ""; position: absolute; width: min(94%, 520px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255,222,230,.68), rgba(218,128,157,.12) 65%, transparent 70%); }
+    .hero-art img { position: relative; z-index: 1; display: block; width: min(100%, 610px); max-height: 570px; object-fit: contain; filter: drop-shadow(0 16px 16px rgba(83,24,49,.16)); }
+    .petal { position: absolute; color: var(--rose); opacity: .6; font-size: 25px; transform: rotate(-24deg); }
+    .petal.one { top: 15%; left: 3%; } .petal.two { top: 23%; right: 2%; transform: rotate(30deg); }
+    .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 8px 0 66px; }
+    .feature-card, .paper-card { position: relative; border: 2px solid var(--line); background: var(--card); box-shadow: 4px 5px 0 rgba(91,29,55,.11), inset 0 0 0 4px rgba(255,238,241,.22); }
+    .feature-card { min-height: 142px; padding: 20px 18px; border-radius: 17px 11px 18px 12px; }
+    .feature-card::after, .paper-card::after { content: ""; position: absolute; inset: 5px; border: 1px dashed rgba(91,29,55,.25); border-radius: inherit; pointer-events: none; }
+    .feature-icon { color: var(--rose); font-size: 26px; line-height: 1; }
+    .feature-card h2 { margin-top: 12px; font-size: 15px; font-weight: 900; }
+    .feature-card p { margin-top: 6px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .section { padding: 58px 0; }
+    .section-heading { max-width: 680px; margin: 0 auto 30px; text-align: center; }
+    .section-kicker { color: var(--rose-dark); font-size: 10px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
+    .section-heading h2 { margin-top: 10px; font: 800 clamp(28px, 4vw, 42px)/1.1 'Outfit', sans-serif; letter-spacing: -1.2px; }
+    .section-heading p { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .community-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .paper-card { padding: 28px; border-radius: 20px 13px 19px 12px; }
+    .paper-card h3 { font: 800 22px/1.2 'Outfit', sans-serif; }
+    .paper-card p { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .manifesto { background: rgba(255,218,228,.48); text-align: center; }
+    .manifesto strong { display: block; color: var(--rose-dark); font: 900 clamp(23px, 4vw, 38px)/1.2 'Outfit', sans-serif; letter-spacing: .5px; }
+    .manifesto p { margin-top: 12px; font: 700 22px/1.3 'Caveat', cursive; color: var(--ink-soft); }
+    .mascot-section { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 42px; }
+    .mascot-image { min-width: 0; display: flex; justify-content: center; align-items: center; }
+    .mascot-image img { width: min(100%, 470px); max-height: 470px; object-fit: contain; filter: drop-shadow(0 12px 14px rgba(83,24,49,.13)); }
+    .mascot-copy h2 { margin-top: 9px; font: 800 clamp(32px, 4.2vw, 48px)/1 'Outfit', sans-serif; }
+    .mascot-copy p { margin-top: 16px; max-width: 560px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .mascot-note { margin-top: 20px; color: var(--rose-dark); font: 700 25px 'Caveat', cursive; }
+    .music-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .music-item { padding: 22px; border: 2px solid var(--line); border-radius: 16px; background: rgba(255,225,232,.4); }
+    .music-item span { color: var(--rose); font-size: 22px; }
+    .music-item h3 { margin-top: 10px; font-size: 15px; }
+    .music-item p { margin-top: 7px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .legend-band { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; align-items: center; }
+    .legend-band .paper-card { background: rgba(255,216,226,.5); }
+    .legend-mark { color: var(--rose); font-size: 40px; }
+    .legend-band .button-secondary { margin-top: 18px; }
+    .bot-panel { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 30px; border-radius: 22px; background: linear-gradient(135deg, rgba(255,223,231,.58), rgba(221,151,172,.32)); border: 2px solid var(--line); }
+    .bot-panel h2 { font: 800 28px 'Outfit', sans-serif; }
+    .bot-panel p { margin-top: 8px; max-width: 620px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    footer { margin-top: 45px; border-top: 1px solid rgba(91,29,55,.28); }
+    .footer-inner { min-height: 95px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-inner p { color: var(--muted); font-size: 11px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: var(--ink-soft); font-size: 11px; font-weight: 700; }
+    .footer-links a:hover { color: var(--rose); }
+    @media (max-width: 900px) {
+      .topbar-inner { padding: 13px 0; flex-wrap: wrap; justify-content: center; }
+      .brand { margin-right: auto; }
+      .nav { order: 3; width: 100%; gap: 15px 22px; }
+      .hero { min-height: auto; grid-template-columns: 1fr 1fr; padding-top: 35px; }
+      .features { grid-template-columns: repeat(2, 1fr); }
     }
-    .glow.one { top: 5%; left: -190px; background: #5865f2; }
-    .glow.two { top: 35%; right: -200px; background: #985cff; animation-delay: -7s; }
-    .glow.three { bottom: -260px; left: 35%; background: #287fd5; animation-delay: -11s; }
-    @keyframes float {
-      from { transform: translate(0,0) scale(1); }
-      to { transform: translate(65px,45px) scale(1.15); }
-    }
-    header {
-      width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 27px 0;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .logo {
-      display: inline-flex; align-items: center; gap: 1px;
-      font-family: 'Outfit', sans-serif;
-      font-size: 21px; font-weight: 800; letter-spacing: 1.4px;
-      background: linear-gradient(100deg,#fff,#a9aaff);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .mini-note {
-      width: 15px; height: 19px; margin: 0 1px;
-      fill: none; stroke: #a99aff; stroke-width: 2.8;
-      stroke-linecap: round; stroke-linejoin: round;
-      filter: drop-shadow(0 0 5px rgba(151,125,255,.65));
-    }
-    nav { display: flex; align-items: center; gap: 30px; }
-    nav a { color: #aeb0ca; font-size: 13px; font-weight: 600; transition: color .25s ease; }
-    nav a:hover { color: white; }
-    .hero {
-      width: min(1000px, calc(100% - 40px)); min-height: 690px; margin: 0 auto;
-      padding: 105px 0 90px; display: flex; flex-direction: column;
-      align-items: center; text-align: center;
-    }
-    .status {
-      display: inline-flex; align-items: center; gap: 10px; padding: 10px 17px;
-      border: 1px solid rgba(140,130,255,.23); border-radius: 50px;
-      background: rgba(88,101,242,.09); color: #c9caff;
-      font-size: 11px; font-weight: 700; letter-spacing: .8px; margin-bottom: 32px;
-      box-shadow: 0 0 30px rgba(88,101,242,.07);
-    }
-    .status-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #9c87ff;
-      box-shadow: 0 0 12px #9c87ff;
-    }
-    .hero-title {
-      display: flex; align-items: center; justify-content: center;
-      gap: .035em;
-      white-space: nowrap;
-      font-family: 'Outfit', sans-serif;
-      font-size: clamp(54px, 10.5vw, 112px);
-      line-height: 1.08; font-weight: 800; letter-spacing: -.012em;
-      color: #f5f3ff;
-      filter: drop-shadow(0 10px 34px rgba(111,100,255,.2));
-    }
-    .hero-title .word {
-      display: inline-block;
-      background: linear-gradient(115deg,#fff 5%,#d7d2ff 48%,#9b83ff 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      text-shadow: 0 0 1px rgba(225,220,255,.08);
-    }
-    .hero-note {
-      width: .94em; height: .98em; flex: 0 0 auto;
-      overflow: visible;
-      filter: drop-shadow(0 0 8px rgba(145,119,255,.42));
-      transform: translateY(-.005em);
-      margin: 0 -.015em;
-    }
-    .hero-note .note-ring {
-      fill: rgba(165,148,255,.08);
-      stroke: url(#noteGradient);
-      stroke-width: 8;
-    }
-    .hero-note .note-stem {
-      fill: none; stroke: url(#noteGradient); stroke-width: 8;
-      stroke-linecap: round; stroke-linejoin: round;
-    }
-    .subtitle {
-      max-width: 610px; margin-top: 27px; color: var(--muted);
-      font-size: 16px; line-height: 1.9;
-    }
-    .features {
-      display: flex; flex-wrap: wrap; justify-content: center;
-      gap: 12px; margin-top: 34px;
-    }
-    .feature {
-      padding: 10px 17px; border: 1px solid rgba(255,255,255,.09);
-      border-radius: 50px; background: rgba(255,255,255,.035);
-      color: #c7c8df; font-size: 12px; font-weight: 600;
-      transition: border-color .25s ease, background .25s ease;
-    }
-    .feature:hover { border-color: rgba(150,130,255,.4); background: rgba(130,110,255,.09); }
-    .invite-wrap { margin-top: 48px; perspective: 900px; }
-    .invite-button {
-      position: relative; isolation: isolate; overflow: hidden;
-      width: 350px; min-height: 66px; padding: 15px 28px;
-      display: flex; align-items: center; justify-content: center; gap: 15px;
-      border: 1px solid rgba(190,195,255,.3); border-radius: 17px;
-      background: linear-gradient(145deg,#6976ff 0%,#5865f2 48%,#7653d9 100%);
-      color: white; font-family: inherit; font-size: 14px; font-weight: 800;
-      letter-spacing: .2px;
-      box-shadow: 0 7px 0 #343b9a, 0 12px 25px rgba(40,45,130,.4),
-        0 0 35px rgba(88,101,242,.16), inset 0 1px 1px rgba(255,255,255,.35),
-        inset 0 -3px 6px rgba(25,25,100,.2);
-      transition: box-shadow .35s ease, filter .35s ease, border-color .35s ease;
-      cursor: pointer;
-    }
-    .invite-button::before {
-      content: ""; position: absolute; z-index: -1; top: -50%; left: -80%;
-      width: 45%; height: 200%; transform: rotate(22deg);
-      background: linear-gradient(90deg,transparent,rgba(255,255,255,.08),
-        rgba(205,215,255,.35),rgba(255,255,255,.08),transparent);
-      filter: blur(7px); opacity: 0; pointer-events: none;
-    }
-    .invite-button:hover {
-      border-color: rgba(220,225,255,.65); filter: brightness(1.09);
-      box-shadow: 0 7px 0 #343b9a, 0 15px 35px rgba(55,65,180,.45),
-        0 0 45px rgba(100,115,255,.25), inset 0 1px 1px rgba(255,255,255,.45),
-        inset 0 -3px 6px rgba(25,25,100,.15);
-    }
-    .invite-button:hover::before { animation: soft-shine 1.8s cubic-bezier(.2,.7,.2,1) 1; }
-    @keyframes soft-shine {
-      0% { left: -80%; opacity: 0; }
-      18% { opacity: .75; }
-      75% { opacity: .5; }
-      100% { left: 145%; opacity: 0; }
-    }
-    .discord-icon {
-      width: 34px; height: 34px; padding: 6px; flex-shrink: 0; fill: #fff;
-      border-radius: 10px; background: linear-gradient(145deg,#3945b0,#4d59d5);
-      box-shadow: inset 0 3px 5px rgba(15,20,75,.55),
-        inset 0 -1px 2px rgba(255,255,255,.17), 0 2px 4px rgba(20,25,90,.5);
-      filter: drop-shadow(0 1px 1px rgba(255,255,255,.12));
-      transition: box-shadow .35s ease, background .35s ease;
-    }
-    .invite-button:hover .discord-icon {
-      background: linear-gradient(145deg,#4658d9,#6578ff);
-      box-shadow: inset 0 2px 4px rgba(15,20,75,.35),
-        inset 0 -1px 2px rgba(255,255,255,.25), 0 0 13px rgba(180,190,255,.4);
-    }
-    .invite-note { margin-top: 22px; color: #777995; font-size: 11px; letter-spacing: .2px; }
-
-    .info-section {
-      width: min(900px, calc(100% - 40px)); margin: 0 auto 72px; padding: 38px 35px;
-      border: 1px solid rgba(255,255,255,.08); border-radius: 24px;
-      background: linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
-      box-shadow: 0 20px 70px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.04);
-      text-align: center;
-    }
-    .info-label {
-      color: #9c8cff; font-size: 10px; font-weight: 800;
-      letter-spacing: 2px; text-transform: uppercase;
-    }
-    .info-section h2 { margin-top: 13px; font-size: 25px; font-weight: 800; letter-spacing: -.7px; }
-    .info-section p {
-      max-width: 650px; margin: 13px auto 0; color: var(--muted);
-      font-size: 13px; line-height: 1.9;
-    }
-
-
-    .manifesto-section {
-      width: min(1000px, calc(100% - 40px)); margin: 0 auto 100px;
-      padding: 58px 38px; position: relative; overflow: hidden;
-      border: 1px solid rgba(151,132,255,.2); border-radius: 26px;
-      background: linear-gradient(125deg,rgba(88,101,242,.12),rgba(139,92,246,.10) 55%,rgba(40,127,213,.08));
-      box-shadow: 0 20px 70px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.045);
-      text-align: center;
-    }
-    .manifesto-section::before {
-      content: ""; position: absolute; width: 260px; height: 260px;
-      left: 50%; top: -190px; transform: translateX(-50%);
-      border-radius: 50%; background: rgba(144,119,255,.22);
-      filter: blur(65px); pointer-events: none;
-    }
-    .manifesto-label {
-      color: #b6a8ff; font-size: 10px; font-weight: 800;
-      letter-spacing: 2.8px; text-transform: uppercase;
-    }
-    .manifesto-section h2 {
-      margin-top: 17px; font-family: 'Outfit',sans-serif;
-      font-size: clamp(25px,5vw,43px); font-weight: 800;
-      letter-spacing: .5px; line-height: 1.2;
-      background: linear-gradient(100deg,#fff,#c8c0ff 55%,#8bdcff);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .manifesto-section .manifesto-lead {
-      max-width: 700px; margin: 20px auto 0; color: #f0efff;
-      font-size: clamp(16px,2.4vw,20px); font-weight: 700; line-height: 1.65;
-    }
-    .manifesto-section .manifesto-copy {
-      max-width: 650px; margin: 12px auto 0; color: #a9abc7;
-      font-size: 13px; line-height: 1.9;
-    }
-
-
-
-    .legends-section {
-      width: min(1000px, calc(100% - 40px)); margin: 0 auto 110px;
-      padding: 42px 38px; position: relative; overflow: hidden;
-      border: 1px solid rgba(185,165,255,.2); border-radius: 26px;
-      background: linear-gradient(135deg,rgba(35,28,69,.82),rgba(17,19,43,.9) 58%,rgba(28,38,76,.72));
-      box-shadow: 0 20px 70px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.05);
-      text-align: center;
-    }
-    .legends-section::before {
-      content: ""; position: absolute; width: 300px; height: 220px;
-      right: -100px; top: -150px; border-radius: 50%;
-      background: rgba(151,119,255,.2); filter: blur(65px); pointer-events: none;
-    }
-    .legends-mark {
-      width: 54px; height: 54px; margin: 0 auto 18px; display: grid; place-items: center;
-      border: 1px solid rgba(190,169,255,.3); border-radius: 17px;
-      background: linear-gradient(145deg,rgba(158,126,255,.2),rgba(88,101,242,.12));
-      color: #d7caff; font-size: 25px;
-      box-shadow: 0 0 28px rgba(139,112,255,.12), inset 0 1px 0 rgba(255,255,255,.1);
-    }
-    .legends-kicker {
-      color: #b9a7ff; font-size: 10px; font-weight: 800;
-      letter-spacing: 2.8px; text-transform: uppercase;
-    }
-    .legends-section h2 {
-      margin-top: 13px; font-family: 'Outfit',sans-serif;
-      font-size: clamp(25px,4.5vw,38px); font-weight: 800; letter-spacing: -.5px;
-      background: linear-gradient(100deg,#fff,#d5c9ff 60%,#a7cfff);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .legends-copy {
-      max-width: 690px; margin: 15px auto 0; color: #b1b2ce;
-      font-size: 13px; line-height: 1.9;
-    }
-    .legends-values {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
-      margin-top: 25px;
-    }
-    .legends-value {
-      padding: 10px 15px; border: 1px solid rgba(190,169,255,.16);
-      border-radius: 50px; background: rgba(255,255,255,.035);
-      color: #d3c9f5; font-size: 11px; font-weight: 700;
-    }
-    .legends-note {
-      max-width: 680px; margin: 25px auto 0; padding-top: 20px;
-      border-top: 1px solid rgba(255,255,255,.08);
-      color: #9295b5; font-size: 12px; line-height: 1.8;
-    }
-    .legends-note strong { color: #d8d0ff; font-weight: 800; }
-
-    .capabilities {
-      width: min(1000px, calc(100% - 40px));
-      margin: 0 auto 110px;
-    }
-    .section-heading { text-align: center; margin-bottom: 34px; }
-    .section-kicker {
-      color: #9c8cff; font-size: 10px; font-weight: 800;
-      letter-spacing: 2.2px; text-transform: uppercase;
-    }
-    .section-heading h2 {
-      margin-top: 12px; font-size: clamp(25px, 4vw, 34px);
-      font-weight: 800; letter-spacing: -.9px;
-    }
-    .section-heading p {
-      max-width: 570px; margin: 12px auto 0;
-      color: var(--muted); font-size: 13px; line-height: 1.8;
-    }
-    .capability-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
-    }
-    .capability-card {
-      position: relative; overflow: hidden; min-height: 190px;
-      padding: 27px 28px; border: 1px solid rgba(255,255,255,.085);
-      border-radius: 20px;
-      background: linear-gradient(145deg,rgba(28,30,61,.82),rgba(15,17,36,.78));
-      box-shadow: 0 15px 45px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.035);
-      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
-    }
-    .capability-card::after {
-      content: ""; position: absolute; width: 150px; height: 150px;
-      top: -95px; right: -65px; border-radius: 50%;
-      background: rgba(125,103,255,.18); filter: blur(38px);
-      transition: opacity .3s ease; opacity: .55; pointer-events: none;
-    }
-    .capability-card:hover {
-      transform: translateY(-6px); border-color: rgba(153,132,255,.35);
-      box-shadow: 0 22px 55px rgba(0,0,0,.25), 0 0 28px rgba(105,90,230,.08);
-    }
-    .capability-card:hover::after { opacity: 1; }
-    .capability-icon {
-      width: 43px; height: 43px; display: grid; place-items: center;
-      border: 1px solid rgba(157,139,255,.2); border-radius: 13px;
-      background: linear-gradient(145deg,rgba(132,111,255,.2),rgba(88,101,242,.09));
-      color: #b7a8ff; font-size: 21px; margin-bottom: 20px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
-    }
-    .capability-card h3 { font-size: 16px; font-weight: 800; letter-spacing: -.2px; }
-    .capability-card p {
-      max-width: 390px; margin-top: 9px; color: #a2a4c0;
-      font-size: 12px; line-height: 1.85;
-    }
-    footer {
-      width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 25px 0 35px;
-      border-top: 1px solid rgba(255,255,255,.07);
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    }
-    .copyright { color: #737590; font-size: 11px; }
-    .footer-links { display: flex; gap: 24px; }
-    .footer-links a { color: #9294af; font-size: 11px; transition: color .25s ease; }
-    .footer-links a:hover { color: white; }
     @media (max-width: 650px) {
-      header { width: calc(100% - 36px); padding: 22px 0; }
-      .logo { font-size: 18px; }
-      nav { gap: 16px; }
-      nav a { font-size: 11px; }
-      .hero { min-height: auto; padding: 105px 0 90px; }
-      .hero-title { font-size: clamp(43px, 10.5vw, 68px); letter-spacing: -.01em; gap: .025em; }
-      .hero-note { width: .94em; height: .98em; }
-      .subtitle { font-size: 14px; }
-      .invite-button { width: min(350px,88vw); min-height: 62px; padding: 13px 18px; font-size: 12px; gap: 12px; }
-      .info-section { padding: 30px 22px; margin-bottom: 65px; }
-      .info-section h2 { font-size: 21px; }
-      .capability-grid { grid-template-columns: 1fr; gap: 12px; }
-      .capability-card { min-height: 165px; padding: 23px; }
-      .capabilities { margin-bottom: 80px; }
-      .legends-section { padding: 34px 22px; margin-bottom: 80px; }
-      .legends-values { gap: 8px; }
-      .legends-value { font-size: 10px; padding: 9px 12px; }
-      footer { flex-direction: column; text-align: center; padding-bottom: 28px; }
+      .shell { width: min(100% - 30px, var(--max)); }
+      .topbar-inner { gap: 12px; }
+      .brand { font-size: 23px; }
+      .nav { gap: 12px 17px; }
+      .nav a { font-size: 11px; }
+      .nav-join { padding: 9px 12px; font-size: 10px; }
+      .hero { display: flex; flex-direction: column; align-items: stretch; padding: 48px 0 22px; }
+      .hero-copy { padding: 0; text-align: center; }
+      h1 { font-size: clamp(58px, 17vw, 88px); letter-spacing: -3px; }
+      .hero-text { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-art { margin-top: 12px; max-height: 390px; overflow: hidden; }
+      .hero-art img { width: min(100%, 420px); max-height: 390px; }
+      .features { padding-bottom: 35px; gap: 10px; }
+      .feature-card { min-height: 130px; padding: 16px 13px; }
+      .feature-card h2 { font-size: 13px; }
+      .feature-card p { font-size: 10px; }
+      .section { padding: 40px 0; }
+      .community-grid, .mascot-section, .legend-band { grid-template-columns: 1fr; gap: 18px; }
+      .mascot-image { order: 2; max-height: 350px; overflow: hidden; }
+      .mascot-image img { max-height: 350px; }
+      .music-grid { grid-template-columns: 1fr; }
+      .bot-panel { flex-direction: column; align-items: flex-start; }
+      .footer-inner { padding: 24px 0; flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
     }
-    @media (max-width: 390px) {
-      nav { gap: 11px; }
-      nav a { font-size: 10px; }
-      .features { gap: 8px; }
-      .feature { padding: 9px 12px; font-size: 11px; }
-      .hero-title { font-size: clamp(39px, 10vw, 48px); letter-spacing: -.01em; gap: .02em; }
-      .hero-note { width: .94em; height: .98em; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important; animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important; transition-duration: .01ms !important;
-      }
-    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
-  <div class="background" aria-hidden="true">
-    <div class="glow one"></div>
-    <div class="glow two"></div>
-    <div class="glow three"></div>
-  </div>
-
-  <header>
-    <a href="index.html" class="logo" aria-label="Krestona">
-      KREST
-      <svg class="mini-note" viewBox="0 0 24 30" aria-hidden="true">
-        <path d="M14 5v16.2a4.2 4.2 0 1 1-3-4V8l10-2v11.2a4.2 4.2 0 1 1-3-4V4z"/>
-      </svg>
-      NA
-    </a>
-    <nav>
-      <a href="about.html">О проекте</a>
-      <a href="#legends">Legends</a>
-      <a href="privacy.html">Конфиденциальность</a>
-      <a href="terms.html">Условия</a>
-    </nav>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="index.html" aria-label="Krestona — главная"><span class="brand-mark">♛</span><span>KRESTONA</span></a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#home">Главная</a>
+        <a href="#music">Музыка</a>
+        <a href="#community">Сообщество</a>
+        <a href="#mascot">Крестоночка</a>
+        <a href="#legends">Legends</a>
+        <a href="terms.html">Правила</a>
+      </nav>
+      <a class="nav-join" href="https://discord.com/oauth2/authorize?client_id=1588590575945252936&amp;scope=bot%20applications.commands&amp;permissions=36768768&amp;integration_type=0" target="_blank" rel="noopener noreferrer">☁ Войти в Discord ↗</a>
+    </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="status"><span class="status-dot"></span>МУЗЫКА В ТВОЁМ DISCORD</div>
-
-      <h1 class="hero-title" aria-label="Krestona">
-        <span class="word">KREST</span>
-        <svg class="hero-note" viewBox="0 0 100 100" role="img" aria-label="буква O в виде музыкальной ноты">
-          <defs>
-            <linearGradient id="noteGradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="48%" stop-color="#bcb0ff"/>
-              <stop offset="100%" stop-color="#70d7ff"/>
-            </linearGradient>
-          </defs>
-          <!-- Крупная округлая часть ноты одновременно читается как буква O -->
-          <circle class="note-ring" cx="43" cy="61" r="31"/>
-          <!-- Крупная округлая часть читается как O, штиль и флажок — как нота -->
-          <path class="note-stem" d="M74 61V15c0-3 2-5 5-6l14-3v11l-14 3"/>
-          <path class="note-stem" d="M79 22c11 2 16 8 16 15 0 6-4 10-10 13"/>
-        </svg>
-        <span class="word">NA</span>
-      </h1>
-
-      <p class="subtitle">
-        Твоя музыка. Твоя атмосфера. Твои друзья.
-        Krestona объединяет любимые треки и общение,
-        чтобы каждый вечер в Discord звучал по-новому.
-      </p>
-      <div class="features">
-        <span class="feature">Музыка в голосовых каналах</span>
-        <span class="feature">Удобное управление</span>
-        <span class="feature">Любимые треки вместе</span>
+    <section class="shell hero" id="home">
+      <span class="petal one" aria-hidden="true">✿</span><span class="petal two" aria-hidden="true">✦</span>
+      <div class="hero-copy">
+        <span class="eyebrow">Сообщество, которое объединяет</span>
+        <span class="crown" aria-hidden="true">♛</span>
+        <h1>KRESTONA</h1>
+        <p class="hero-subtitle">Больше, чем сообщество.</p>
+        <p class="hero-text">Музыка, разговоры, события и люди, с которыми хочется оставаться. Заходи познакомиться — Крестоночка уже ждёт тебя!</p>
+        <div class="hero-actions">
+          <a class="button-primary" href="https://discord.com/oauth2/authorize?client_id=1588590575945252936&amp;scope=bot%20applications.commands&amp;permissions=36768768&amp;integration_type=0" target="_blank" rel="noopener noreferrer">☁ Присоединиться к Discord ↗</a>
+          <a class="button-secondary" href="#community">Узнать больше ↓</a>
+        </div>
       </div>
-      <div class="invite-wrap">
-        <a class="invite-button"
-          href="https://discord.com/oauth2/authorize?client_id=1588590575945252936&amp;scope=bot%20applications.commands&amp;permissions=36768768&amp;integration_type=0"
-          target="_blank" rel="noopener noreferrer">
-          <svg class="discord-icon" viewBox="0 0 127.14 96.36" aria-hidden="true">
-            <path d="M107.7 8.07A105.15 105.15 0 0 0 81.9 0a72.06 72.06 0 0 0-3.3 6.84 97.68 97.68 0 0 0-30.06 0A72.37 72.37 0 0 0 45.23 0a105.89 105.89 0 0 0-25.83 8.09C3.05 32.39-1.37 56.09.84 79.45a105.73 105.73 0 0 0 31.7 16.02 77.7 77.7 0 0 0 6.8-11.05 68.42 68.42 0 0 1-10.7-5.12c.9-.66 1.77-1.35 2.61-2.05a75.76 75.76 0 0 0 64.38 0c.85.71 1.72 1.4 2.61 2.05a68.68 68.68 0 0 1-10.72 5.13 77.06 77.06 0 0 0 6.8 11.04 105.25 105.25 0 0 0 31.72-16.01c2.59-27.08-4.43-50.56-18.34-71.39ZM42.45 65.57c-6.18 0-11.27-5.66-11.27-12.61s4.98-12.66 11.27-12.66 11.38 5.72 11.27 12.66c0 6.95-4.98 12.61-11.27 12.61Zm42.24 0c-6.18 0-11.27-5.66-11.27-12.61s4.98-12.66 11.27-12.66 11.38 5.72 11.27 12.66c0 6.95-4.98 12.61-11.27 12.61Z"/>
-          </svg>
-          <span>Добавить Krestona в Discord</span>
-        </a>
-      </div>
-      <p class="invite-note">Присоединяйся и создавай свою музыкальную атмосферу</p>
+      <div class="hero-art"><img src="krestonochka.png" alt="Крестоночка — маскот сообщества Krestona"></div>
     </section>
 
-    <section class="info-section">
-      <span class="info-label">KRESTONA PROJECT</span>
-      <h2>Больше, чем просто музыка</h2>
-      <p>
-        Krestona создана для того, чтобы сделать музыкальные
-        вечера в Discord приятнее. Добавь бота на свой сервер,
-        подключайся к голосовому каналу и наслаждайся музыкой вместе с друзьями.
-      </p>
+    <section class="shell features" aria-label="Главные особенности Krestona">
+      <article class="feature-card"><div class="feature-icon">♫</div><h2>Музыка 24/7</h2><p>Слушай любимые треки вместе с друзьями в голосовом канале.</p></article>
+      <article class="feature-card"><div class="feature-icon">♧</div><h2>Активное сообщество</h2><p>Общайся, находи друзей и делись тем, что тебе нравится.</p></article>
+      <article class="feature-card"><div class="feature-icon">♛</div><h2>Krestona Legends</h2><p>Особая благодарность людям, которые стали частью нашей истории.</p></article>
+      <article class="feature-card"><div class="feature-icon">✧</div><h2>События и активности</h2><p>Участвуй в общих затеях, конкурсах и творческих проектах.</p></article>
     </section>
 
-
-    <section class="manifesto-section" aria-labelledby="manifesto-title">
-      <span class="manifesto-label">ФИЛОСОФИЯ KRESTONA</span>
-      <h2 id="manifesto-title">FREE TO LISTEN. FREE TO BELONG.</h2>
-      <p class="manifesto-lead">Сообщество важнее выручки.</p>
-      <p class="manifesto-copy">Люди приходят не только за музыкой, но и за атмосферой. Krestona — место, где можно слушать любимые треки, проводить время вместе и чувствовать себя частью сообщества.</p>
+    <section class="section" id="community">
+      <div class="shell">
+        <div class="section-heading"><span class="section-kicker">Наше настроение</span><h2>Сообщество важнее выручки</h2><p>Krestona — место, где можно слушать музыку, общаться и чувствовать себя частью компании. Основные музыкальные возможности остаются доступны всем.</p></div>
+        <div class="community-grid">
+          <article class="paper-card"><h3>FREE TO LISTEN.</h3><p>Музыка не должна делить людей на категории. Приходи за любимыми треками, оставайся ради общения и атмосферы.</p></article>
+          <article class="paper-card manifesto"><strong>FREE TO BELONG.</strong><p>«Люди приходят не только за музыкой, но и за атмосферой»</p></article>
+        </div>
+      </div>
     </section>
 
-
-
-    <section class="legends-section" id="legends" aria-labelledby="legends-title">
-      <div class="legends-mark" aria-hidden="true">✦</div>
-      <span class="legends-kicker">KRESTONA LEGENDS</span>
-      <h2 id="legends-title">Каждая легенда — часть истории</h2>
-      <p class="legends-copy">
-        За каждым сообществом стоят люди, которые помогают ему расти.
-        Krestona Legends — это наше признание и благодарность тем,
-        кто поддерживает проект и становится частью его истории.
-      </p>
-      <div class="legends-values">
-        <span class="legends-value">✦ Признание и благодарность</span>
-        <span class="legends-value">✦ Люди, которые создают атмосферу</span>
-        <span class="legends-value">✦ Часть истории Krestona</span>
+    <section class="section" id="mascot">
+      <div class="shell mascot-section">
+        <div class="mascot-image"><img src="krestonochka.png" alt="Крестоночка улыбается и приветствует гостей"></div>
+        <div class="mascot-copy"><span class="section-kicker">Лицо Krestona</span><h2>Знакомься, Крестоночка!</h2><p>Она — наш маскот, маленький проводник по миру Krestona и символ его характера. Немного озорная, эмоциональная и всегда готовая разделить хорошую музыку или радостное событие.</p><p>Со временем здесь появится её история и галерея эмоций — от восторга до сонного настроения.</p><div class="mascot-note">«Ну что, остаёшься с нами? ♡»</div></div>
       </div>
-      <p class="legends-note">
-        <strong>Музыка объединяет всех.</strong> Основные возможности Krestona остаются бесплатными для каждого.
-        Legends — это знак признательности, а не преимущество над остальными.
-      </p>
     </section>
 
-    <section class="capabilities">
-      <div class="section-heading">
-        <span class="section-kicker">ВОЗМОЖНОСТИ БОТА</span>
-        <h2>Музыка — под твоим контролем</h2>
-        <p>Всё необходимое для уютного музыкального вечера прямо на твоём Discord-сервере.</p>
+    <section class="section" id="music">
+      <div class="shell">
+        <div class="section-heading"><span class="section-kicker">Kresto Bot</span><h2>Музыка — вместе</h2><p>Музыкальный бот Krestona помогает запускать любимые композиции и управлять очередью прямо в Discord.</p></div>
+        <div class="music-grid">
+          <article class="music-item"><span>♫</span><h3>Поиск музыки</h3><p>YouTube Music, Яндекс Музыка и SoundCloud — ищи композиции и добавляй их в очередь.</p></article>
+          <article class="music-item"><span>▤</span><h3>Плейлисты и очередь</h3><p>Добавляй отдельные треки и плейлисты — до 50 композиций за один запрос.</p></article>
+          <article class="music-item"><span>⏯</span><h3>Управление</h3><p>Пауза, продолжение, следующий трек, предыдущий и повтор — прямо в голосовом канале.</p></article>
+        </div>
       </div>
+    </section>
 
-      <div class="capability-grid">
-        <article class="capability-card">
-          <div class="capability-icon" aria-hidden="true">⌕</div>
-          <h3>Поиск музыки</h3>
-          <p>Ищи любимые композиции через YouTube Music, Яндекс Музыку и SoundCloud.</p>
-        </article>
-        <article class="capability-card">
-          <div class="capability-icon" aria-hidden="true">♫</div>
-          <h3>Плейлисты и очередь</h3>
-          <p>Добавляй отдельные треки и загружай плейлисты — до 50 композиций за один запрос.</p>
-        </article>
-        <article class="capability-card">
-          <div class="capability-icon" aria-hidden="true">⏯</div>
-          <h3>Удобное управление</h3>
-          <p>Ставь музыку на паузу, продолжай воспроизведение, переключай треки и включай повтор.</p>
-        </article>
-        <article class="capability-card">
-          <div class="capability-icon" aria-hidden="true">◉</div>
-          <h3>Слушайте вместе</h3>
-          <p>Подключай Krestona к голосовому каналу и наслаждайся музыкой вместе с друзьями.</p>
-        </article>
+    <section class="section" id="legends">
+      <div class="shell legend-band">
+        <article class="paper-card"><span class="legend-mark">♛</span><h3>Krestona Legends</h3><p>Legends — это знак признательности тем, кто поддерживает и развивает наше сообщество. Не закрытый клуб и не преимущество в доступе к музыке, а благодарность и часть общей истории.</p><a class="button-secondary" href="about.html">О проекте и Legends ↗</a></article>
+        <article class="paper-card"><h3>Каждая легенда — часть истории</h3><p>Персональные титулы, приветствия и карточки участников помогают сохранить воспоминания о людях, которые делают Krestona особенной.</p><p class="mascot-note">Спасибо, что ты с нами! ♡</p></article>
       </div>
+    </section>
+
+    <section class="shell section" id="bot">
+      <div class="bot-panel"><div><h2>Хочешь послушать вместе?</h2><p>Добавляй Krestona в Discord, подключайся к голосовому каналу и создавай свою атмосферу вместе с сообществом.</p></div><a class="button-primary" href="https://discord.com/oauth2/authorize?client_id=1588590575945252936&amp;scope=bot%20applications.commands&amp;permissions=36768768&amp;integration_type=0" target="_blank" rel="noopener noreferrer">Добавить Krestona ↗</a></div>
     </section>
   </main>
 
   <footer>
-    <span class="copyright">© 2027 Krestona. Все права защищены.</span>
-    <div class="footer-links">
-      <a href="about.html">О проекте</a>
-      <a href="privacy.html">Конфиденциальность</a>
-      <a href="terms.html">Условия</a>
-    </div>
+    <div class="shell footer-inner"><p>© 2027 Krestona. Создано с теплом для сообщества. ♡</p><div class="footer-links"><a href="about.html">О проекте</a><a href="privacy.html">Конфиденциальность</a><a href="terms.html">Условия и правила</a></div></div>
   </footer>
 </body>
 </html>
