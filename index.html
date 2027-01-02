@@ -242,6 +242,58 @@
       font-size: 13px; line-height: 1.9;
     }
 
+
+
+    .legends-section {
+      width: min(1000px, calc(100% - 40px)); margin: 0 auto 110px;
+      padding: 42px 38px; position: relative; overflow: hidden;
+      border: 1px solid rgba(185,165,255,.2); border-radius: 26px;
+      background: linear-gradient(135deg,rgba(35,28,69,.82),rgba(17,19,43,.9) 58%,rgba(28,38,76,.72));
+      box-shadow: 0 20px 70px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.05);
+      text-align: center;
+    }
+    .legends-section::before {
+      content: ""; position: absolute; width: 300px; height: 220px;
+      right: -100px; top: -150px; border-radius: 50%;
+      background: rgba(151,119,255,.2); filter: blur(65px); pointer-events: none;
+    }
+    .legends-mark {
+      width: 54px; height: 54px; margin: 0 auto 18px; display: grid; place-items: center;
+      border: 1px solid rgba(190,169,255,.3); border-radius: 17px;
+      background: linear-gradient(145deg,rgba(158,126,255,.2),rgba(88,101,242,.12));
+      color: #d7caff; font-size: 25px;
+      box-shadow: 0 0 28px rgba(139,112,255,.12), inset 0 1px 0 rgba(255,255,255,.1);
+    }
+    .legends-kicker {
+      color: #b9a7ff; font-size: 10px; font-weight: 800;
+      letter-spacing: 2.8px; text-transform: uppercase;
+    }
+    .legends-section h2 {
+      margin-top: 13px; font-family: 'Outfit',sans-serif;
+      font-size: clamp(25px,4.5vw,38px); font-weight: 800; letter-spacing: -.5px;
+      background: linear-gradient(100deg,#fff,#d5c9ff 60%,#a7cfff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .legends-copy {
+      max-width: 690px; margin: 15px auto 0; color: #b1b2ce;
+      font-size: 13px; line-height: 1.9;
+    }
+    .legends-values {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+      margin-top: 25px;
+    }
+    .legends-value {
+      padding: 10px 15px; border: 1px solid rgba(190,169,255,.16);
+      border-radius: 50px; background: rgba(255,255,255,.035);
+      color: #d3c9f5; font-size: 11px; font-weight: 700;
+    }
+    .legends-note {
+      max-width: 680px; margin: 25px auto 0; padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: #9295b5; font-size: 12px; line-height: 1.8;
+    }
+    .legends-note strong { color: #d8d0ff; font-weight: 800; }
+
     .capabilities {
       width: min(1000px, calc(100% - 40px));
       margin: 0 auto 110px;
@@ -317,6 +369,9 @@
       .capability-grid { grid-template-columns: 1fr; gap: 12px; }
       .capability-card { min-height: 165px; padding: 23px; }
       .capabilities { margin-bottom: 80px; }
+      .legends-section { padding: 34px 22px; margin-bottom: 80px; }
+      .legends-values { gap: 8px; }
+      .legends-value { font-size: 10px; padding: 9px 12px; }
       footer { flex-direction: column; text-align: center; padding-bottom: 28px; }
     }
     @media (max-width: 390px) {
@@ -352,6 +407,7 @@
     </a>
     <nav>
       <a href="about.html">О проекте</a>
+      <a href="#legends">Legends</a>
       <a href="privacy.html">Конфиденциальность</a>
       <a href="terms.html">Условия</a>
     </nav>
@@ -419,6 +475,28 @@
       <h2 id="manifesto-title">FREE TO LISTEN. FREE TO BELONG.</h2>
       <p class="manifesto-lead">Сообщество важнее выручки.</p>
       <p class="manifesto-copy">Люди приходят не только за музыкой, но и за атмосферой. Krestona — место, где можно слушать любимые треки, проводить время вместе и чувствовать себя частью сообщества.</p>
+    </section>
+
+
+
+    <section class="legends-section" id="legends" aria-labelledby="legends-title">
+      <div class="legends-mark" aria-hidden="true">✦</div>
+      <span class="legends-kicker">KRESTONA LEGENDS</span>
+      <h2 id="legends-title">Каждая легенда — часть истории</h2>
+      <p class="legends-copy">
+        За каждым сообществом стоят люди, которые помогают ему расти.
+        Krestona Legends — это наше признание и благодарность тем,
+        кто поддерживает проект и становится частью его истории.
+      </p>
+      <div class="legends-values">
+        <span class="legends-value">✦ Признание и благодарность</span>
+        <span class="legends-value">✦ Люди, которые создают атмосферу</span>
+        <span class="legends-value">✦ Часть истории Krestona</span>
+      </div>
+      <p class="legends-note">
+        <strong>Музыка объединяет всех.</strong> Основные возможности Krestona остаются бесплатными для каждого.
+        Legends — это знак признательности, а не преимущество над остальными.
+      </p>
     </section>
 
     <section class="capabilities">
